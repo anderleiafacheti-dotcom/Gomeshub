@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOMES HUB | PREMIUM STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d001a; 
+            --main: #9d00ff;
+            --cyan: #00f2ff;
+            --card-bg: #0a0a0f; 
+            --green: #00ffaa;
+            --purple-glow: rgba(157, 0, 255, 0.6);
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        header { text-align: center; margin-bottom: 30px; margin-top: 10px; }
+        .logo { font-size: 2.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px var(--purple-glow); letter-spacing: -1px; }
+        .sub-logo { color: var(--cyan); font-weight: 800; letter-spacing: 3px; font-size: 0.6rem; text-transform: uppercase; margin-top: 5px; }
+
+        /* --- GRID 2 POR LINHA (MOBILE FIRST) --- */
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--main); 
+            border-radius: 25px; 
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 0 15px var(--purple-glow); 
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 110px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .card-img { width: 100%; height: 100%; object-fit: cover; }
+        .emoji-box { font-size: 3rem; }
+
+        .p-name { font-size: 0.85rem; font-weight: 800; color: #fff; margin-bottom: 4px; min-height: 35px; display: flex; align-items: center; justify-content: center; }
+        .p-desc { font-size: 0.6rem; color: var(--text-dim); line-height: 1.2; margin-bottom: 10px; flex-grow: 1; }
+        
+        .p-price { font-size: 1.2rem; font-weight: 900; color: var(--green); margin-bottom: 10px; }
+
+        .btn-adquirir {
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            border: none;
+            background: var(--main);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-adquirir:active { transform: scale(0.95); background: #7a00cc; }
+
+        /* --- TELAS --- */
+        .screen { display: none; }
+        .active-screen { display: block; animation: fadeIn 0.4s ease; }
+
+        .glass-panel {
+            background: #000; border: 1px solid var(--main);
+            border-radius: 35px; padding: 35px; width: 100%; max-width: 450px;
+            margin: 40px auto; text-align: center; box-shadow: 0 0 30px var(--purple-glow);
+        }
+
+        .input-group { text-align: left; margin-bottom: 15px; }
+        .input-group label { font-size: 0.65rem; color: var(--cyan); font-weight: 800; margin-left: 10px; }
+        .input-group input {
+            width: 100%; background: #0a0a0f; border: 1px solid #333;
+            padding: 15px; border-radius: 15px; color: #fff; margin-top: 5px;
+        }
+
+        .pix-display { background: #050505; border: 1px dashed var(--green); padding: 20px; border-radius: 20px; margin: 20px 0; color: var(--green); font-family: monospace; font-size: 0.8rem; word-break: break-all; }
+
+        #notify {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            width: 85%; max-width: 350px; background: #111; border: 1px solid var(--main);
+            padding: 15px; border-radius: 20px; z-index: 9999; transition: 0.5s;
+            text-align: center;
+        }
+        #notify.active { top: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="notify">
+        <p id="n-msg" style="font-size: 0.8rem; font-weight: 800; color: var(--cyan);"></p>
+    </div>
+
+    <section id="sc-store" class="screen active-screen">
+        <header>
+            <h1 class="logo">GOMES HUB</h1>
+            <p class="sub-logo">SUPREMACY DIGITAL ASSETS</p>
+        </header>
+
+        <div class="grid" id="main-grid">
+            </div>
+    </section>
+
+    <section id="sc-form" class="screen">
+        <div class="glass-panel">
+            <h2 style="margin-bottom: 25px;">DADOS DO CLIENTE</h2>
+            <div class="input-group">
+                <label>Nome</label>
+                <input type="text" id="nome" placeholder="Seu nome">
+            </div>
+            <div class="input-group">
+                <label>CPF</label>
+                <input type="text" id="cpf" maxlength="14" placeholder="000.000.000-00">
+            </div>
+            <div class="input-group">
+                <label>E-mail de Entrega</label>
+                <input type="email" id="email" placeholder="seu@email.com">
+            </div>
+            <button class="btn-adquirir" style="padding: 18px; margin-top: 10px;" onclick="irPagamento()">Gerar Chave de Acesso</button>
+            <p onclick="irLoja()" style="margin-top:20px; color: #555; font-size: 0.7rem; cursor: pointer; font-weight: 800;">VOLTAR AO CATÁLOGO</p>
+        </div>
+    </section>
+
+    <section id="sc-pay" class="screen">
+        <div class="glass-panel" style="border-color: var(--green);">
+            <h2 style="color: var(--green);">PAGAMENTO PIX</h2>
+            <p id="info-email" style="font-size: 0.7rem; margin: 15px 0; color: #888;"></p>
+            <div class="pix-display" id="pix-key">23b0a2f6-e96b-4005-8d69-181cc508fca1</div>
+            <button class="btn-adquirir" style="background: #fff; color: #000; padding: 18px;" onclick="copiar()">COPIAR CHAVE PIX</button>
+            <p onclick="irLoja()" style="margin-top:20px; color: #555; font-size: 0.7rem; cursor: pointer;">Sair</p>
+        </div>
+    </section>
+
+    <script>
+        const produtos = [
+            { n: "Aimbot Universal", p: "9,99", d: "Precisão absoluta em qualquer jogo. Inclui Silent Aim e Smoothness ajustável.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1489998005716389970/94d658b79b5b86f1a6fa49cae974b5fc.jpg?ex=69d27447&is=69d122c7&hm=4c8430b9aaa0903710c6b4a3575712fada41d7dca230df5610245116fc2ea3c4&" },
+            { n: "Aula Script Luau", p: "5,00", d: "Aprenda a criar seus próprios menus e funções do zero com o mestre Gomes.", e: "👨‍💻" },
+            { n: "Bypass Delta", p: "7,00", d: "Pule o sistema de chaves e anúncios do Delta Executor instantaneamente.", e: "🔑" },
+            { n: "Documentação", p: "2,00", d: "Guia completo de comandos e funções Heurísticas para desenvolvedores.", e: "📜" },
+            { n: "HG - 1 Dia", p: "3,00", d: "Acesso total às funções Underground por 24 horas. Teste o poder.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490000640485888080/Screenshot_2026-04-04-11-50-12-297_com.discord-edit.jpg?ex=69d276bb&is=69d1253b&hm=6b1a681424f4ff0d8b02638af071d7c8e58fb9f921f0342045d6e8fcd485a56e&" },
+            { n: "HG Combo (3)", p: "7,00", d: "Pacote especial: 3 chaves diárias para você e seus amigos dominarem o servidor.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490000640485888080/Screenshot_2026-04-04-11-50-12-297_com.discord-edit.jpg?ex=69d276bb&is=69d1253b&hm=6b1a681424f4ff0d8b02638af071d7c8e58fb9f921f0342045d6e8fcd485a56e&" },
+            { n: "HG - 7 Dias", p: "18,00", d: "Uma semana de domínio total com suporte a atualizações automáticas.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490000640485888080/Screenshot_2026-04-04-11-50-12-297_com.discord-edit.jpg?ex=69d276bb&is=69d1253b&hm=6b1a681424f4ff0d8b02638af071d7c8e58fb9f921f0342045d6e8fcd485a56e&" },
+            { n: "HG - 30 Dias", p: "40,00", d: "O melhor custo-benefício. 1 mês inteiro de hack indetectável e VIP.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490000640485888080/Screenshot_2026-04-04-11-50-12-297_com.discord-edit.jpg?ex=69d276bb&is=69d1253b&hm=6b1a681424f4ff0d8b02638af071d7c8e58fb9f921f0342045d6e8fcd485a56e&" },
+            { n: "Drip - 1 Dia", p: "10,00", d: "Interface exclusiva e funções de alto risco liberadas por um dia.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490003436786417755/Screenshot_2026-04-04-12-01-17-696_com.discord-edit.jpg?ex=69d27956&is=69d127d6&hm=7c978fb544c6e362db26a2d9f9a816daf1df1aee16816185738dab6d20dc0e5e&" },
+            { n: "Drip - 7 Dias", p: "34,00", d: "Performance otimizada para celulares fracos e menus de luxo por 7 dias.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490003436786417755/Screenshot_2026-04-04-12-01-17-696_com.discord-edit.jpg?ex=69d27956&is=69d127d6&hm=7c978fb544c6e362db26a2d9f9a816daf1df1aee16816185738dab6d20dc0e5e&" },
+            { n: "Drip - 30 Dias", p: "55,00", d: "A elite dos scripts. Todas as funções do Gomes Hub liberadas sem limites.", i: "https://cdn.discordapp.com/attachments/1483156413755818135/1490003436786417755/Screenshot_2026-04-04-12-01-17-696_com.discord-edit.jpg?ex=69d27956&is=69d127d6&hm=7c978fb544c6e362db26a2d9f9a816daf1df1aee16816185738dab6d20dc0e5e&" }
+        ];
+
+        const grid = document.getElementById('main-grid');
+        produtos.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <div class="img-container">
+                    ${p.i ? `<img src="${p.i}" class="card-img">` : `<span class="emoji-box">${p.e}</span>`}
+                </div>
+                <h3 class="p-name">${p.n}</h3>
+                <p class="p-desc">${p.d}</p>
+                <p class="p-price">R$ ${p.p}</p>
+                <button class="btn-adquirir" onclick="buy('${p.n}')">ADQUIRIR</button>
+            `;
+            grid.appendChild(div);
+        });
+
+        // MÁSCARA CPF
+        document.getElementById('cpf').addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, "");
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+            else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
+            else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, "$1.$2");
+            e.target.value = v;
+        });
+
+        function buy(name) {
+            const n = document.getElementById('notify');
+            document.getElementById('n-msg').innerText = "PEDIDO: " + name;
+            n.classList.add('active');
+            setTimeout(() => {
+                n.classList.remove('active');
+                document.getElementById('sc-store').classList.remove('active-screen');
+                document.getElementById('sc-form').classList.add('active-screen');
+                window.scrollTo(0,0);
+            }, 800);
+        }
+
+        function irPagamento() {
+            const email = document.getElementById('email').value;
+            if (!email.includes('@')) return alert("Insira um e-mail válido.");
+            document.getElementById('info-email').innerText = "O acesso será enviado para: " + email;
+            document.getElementById('sc-form').classList.remove('active-screen');
+            document.getElementById('sc-pay').classList.add('active-screen');
+        }
+
+        function irLoja() {
+            document.getElementById('sc-form').classList.remove('active-screen');
+            document.getElementById('sc-pay').classList.remove('active-screen');
+            document.getElementById('sc-store').classList.add('active-screen');
+        }
+
+        function copiar() {
+            const k = document.getElementById('pix-key').innerText;
+            navigator.clipboard.writeText(k);
+            const n = document.getElementById('notify');
+            document.getElementById('n-msg').innerText = "PIX COPIADO COM SUCESSO!";
+            n.classList.add('active');
+            setTimeout(() => n.classList.remove('active'), 2500);
+        }
+    </script>
+</body>
+</html>
